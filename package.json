@@ -4,7 +4,7 @@
   "description": "LaKiniela - Liga MX pool fantasy app",
   "main": "index.js",
   "scripts": {
-    "test": "npm run smoke && npm run test:migrations && npm run test:http && npm run test:profile && npm run test:ranking",
+    "test": "npm run smoke && npm run test:migrations && npm run test:http && npm run test:profile && npm run test:ranking && npm run test:liguilla",
     "smoke": "node scripts/smoke.js",
     "test:migrations": "node scripts/migration-smoke.js",
     "test:http": "node scripts/http-smoke.js",
@@ -13,6 +13,8 @@
     "test:ui": "node scripts/redesign-browser.js",
     "test:profile": "node scripts/profile-smoke.js",
     "test:ranking": "node scripts/ranking-smoke.js",
+    "test:liguilla": "node scripts/liguilla-smoke.js",
+    "test:liguilla:ui": "node scripts/liguilla-browser.js",
     "build:shader": "esbuild client/action-shader.jsx --bundle --minify --define:process.env.NODE_ENV=\\\"production\\\" --outfile=public/vendor/action-shader.js --legal-comments=linked"
   },
   "keywords": [],

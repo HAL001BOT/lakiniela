@@ -126,6 +126,7 @@ function attachUnassignedMatches(rounds, matches) {
     const away = normalizedTeam(awayTeam(match));
     const time = kickoffMs(match);
     const candidates = rounds
+      .filter((round) => round.seasonKey === seasonKey(match))
       .map((round) => {
         const times = round.matches.map(kickoffMs).filter(Number.isFinite);
         const first = Math.min(...times);
@@ -154,6 +155,20 @@ function attachUnassignedMatches(rounds, matches) {
 }
 
 function inferMissingMatchdays(matches) {
+  // Never let explicit playoff legs suppress inference of the 17 regular
+  // jornadas, nor let an unnumbered fixture attach to another tournament.
+  const partitions = new Map();
+  for (const match of matches || []) {
+    const phase = match.phase || (Number(match.matchday) >= 18 ? `postseason-${Math.floor((Number(match.matchday) - 18) / 2)}` : 'regular');
+    const key = `${seasonKey(match)}:${phase}`;
+    if (!partitions.has(key)) partitions.set(key, []);
+    partitions.get(key).push(match);
+  }
+  if (partitions.size > 1) {
+    const inferred = new Map([...partitions.values()].flatMap(inferMissingMatchdays).map(match => [matchKey(match), match]));
+    return (matches || []).map(match => inferred.get(matchKey(match)) || match);
+  }
+  if ((matches || []).some(match => match.phase)) return matches;
   const ordered = orderedMatches(matches);
   const explicitRounds = roundsFromMatchday(ordered);
   let rounds;

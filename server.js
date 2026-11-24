@@ -10,6 +10,8 @@ const db = require('./db');
 const { recalcPointsForMatch, syncLigaMxScores, syncChampionsLeagueScores, syncWorldCupScores } = require('./services/updater');
 const { predictionStatus, groupPredictionMatches } = require('./services/predictions-dashboard');
 const { selectActiveMatchday } = require('./services/matchday-selector');
+const { canonicalLigaMxSeasonKey, ligaMxRoundLabel, ligaMxTournamentComplete } = require('./services/liga-mx');
+const { ligaMxDiagnostics } = require('./services/sync-diagnostics');
 const SqliteSessionStore = require('./services/sqlite-session-store');
 
 const app = express();
@@ -1139,24 +1141,25 @@ function reconcileLigaMxPools() {
   for (const pool of pools) {
     const matches = getPoolMatches(pool.id);
     let currentMatchday = Number(pool.current_matchday);
-    let currentSeasonKey = String(pool.current_season_key || '');
+    let currentSeasonKey = canonicalLigaMxSeasonKey(pool.current_season_key);
+    if (currentSeasonKey && currentSeasonKey !== pool.current_season_key) {
+      db.prepare('UPDATE pools SET current_season_key = ? WHERE id = ?').run(currentSeasonKey, pool.id);
+    }
 
     if (!currentSeasonKey || !Number.isInteger(currentMatchday) || currentMatchday < 1) {
-      const rounds = [...new Set(
-        matches
-          .filter((match) => match.season_key && Number.isInteger(Number(match.matchday)) && Number(match.matchday) > 0)
-          .map((match) => `${match.season_key}\u0000${Number(match.matchday)}`)
-      )];
-      if (rounds.length === 1) {
-        [currentSeasonKey, currentMatchday] = rounds[0].split('\u0000');
-        currentMatchday = Number(currentMatchday);
+      const seasons = [...new Set(matches.filter(match => match.season_key)
+        .map(match => canonicalLigaMxSeasonKey(match.season_key)))];
+      if (!currentSeasonKey && seasons.length === 1) currentSeasonKey = seasons[0];
+      const selected = selectActiveMatchday(matches.filter(match => canonicalLigaMxSeasonKey(match.season_key) === currentSeasonKey));
+      if (currentSeasonKey && selected.matchday) {
+        currentMatchday = selected.matchday;
         db.prepare('UPDATE pools SET current_season_key = ?, current_matchday = ? WHERE id = ?')
           .run(currentSeasonKey, currentMatchday, pool.id);
         matchdaysSet += 1;
       }
     }
 
-    if (!matches.length) {
+    if (!matches.length && !currentSeasonKey) {
       const snapshot = getUpcomingUniqueScheduledMatches('liga_mx');
       const before = db.prepare('SELECT COUNT(*) c FROM pool_matches WHERE pool_id = ?').get(pool.id).c;
       lockPoolMatches(
@@ -1174,7 +1177,7 @@ function reconcileLigaMxPools() {
       }
     }
 
-    if (currentSeasonKey && Number.isInteger(currentMatchday) && currentMatchday > 0) {
+    if (currentSeasonKey) {
       const before = db.prepare('SELECT COUNT(*) c FROM pool_matches WHERE pool_id = ?').get(pool.id).c;
       lockPoolMatches(pool.id, ligaMxMatchesForSeason(currentSeasonKey));
       const after = db.prepare('SELECT COUNT(*) c FROM pool_matches WHERE pool_id = ?').get(pool.id).c;
@@ -1219,7 +1222,7 @@ function appendActiveWorldCupRoundToPools(poolName = null) {
   return { pools: pools.length, matchesAdded, normalizedPools };
 }
 
-function shouldRunFrequentSyncNow() {
+function shouldRunFrequentSyncNow(now = Date.now()) {
   const live = db.prepare(`
     SELECT COUNT(*) c
     FROM matches
@@ -1236,7 +1239,6 @@ function shouldRunFrequentSyncNow() {
       AND away_score IS NULL
   `).all();
 
-  const now = Date.now();
   // Keep polling well after the expected final whistle. A rolling deploy can
   // briefly inherit the previous instance's distributed sync lock; the wider
   // window guarantees the replacement retries instead of staying stale until
@@ -1247,7 +1249,7 @@ function shouldRunFrequentSyncNow() {
   return upcoming.some((m) => {
     const kickoff = new Date(m.kickoff_at).getTime();
     return Number.isFinite(kickoff) && (
-      (now >= kickoff && now <= (kickoff + gameWindowMs))
+      (now >= kickoff - 15 * 60 * 1000 && now <= (kickoff + gameWindowMs))
       || (m.league === 'FIFA World Cup' && kickoff >= now && kickoff <= (now + worldCupRefreshWindowMs))
     );
   });
@@ -1264,6 +1266,7 @@ app.get('/health', (_req, res) => {
       version: process.env.RENDER_GIT_COMMIT || process.env.GIT_COMMIT || 'development',
       uptimeSeconds: Math.floor(process.uptime()),
       sync: lastSyncStatus,
+      ligaMx: ligaMxDiagnostics(db),
     });
   } catch {
     return res.status(503).json({ ok: false });
@@ -1388,7 +1391,8 @@ app.get('/dashboard', auth, (req, res) => {
 
     const totalMatches = Number(matchStats?.total || 0);
     const finishedMatches = Number(matchStats?.finished || 0);
-    const poolFinished = totalMatches > 0 && finishedMatches === totalMatches;
+    const poolFinished = p.competition_type === 'liga_mx'
+      ? ligaMxTournamentComplete(poolMatches) : totalMatches > 0 && finishedMatches === totalMatches;
     const standings = poolStandings(p.id);
     const matchdayWins = poolMatchdayWins(p, poolMatches);
     const myRankIndex = standings.findIndex((row) => Number(row.id) === Number(req.session.user.id));
@@ -1465,6 +1469,7 @@ app.get('/dashboard', auth, (req, res) => {
     pointsDashboard,
     nextMatches,
     jornadaNumber: ligaMxView.roundNumber,
+    jornadaLabel: ligaMxView.roundNumber ? ligaMxRoundLabel(ligaMxView.roundNumber) : null,
     championsMatches,
     championsRoundNumber: championsView.roundNumber,
     worldCupMatches,
@@ -1691,7 +1696,8 @@ app.get('/pools/:id', auth, (req, res) => {
   const matches = ensurePoolMatches(pool);
 
   const nowMs = Date.now();
-  const poolFinished = matches.length > 0 && matches.every((m) => m.status === 'finished');
+  const poolFinished = pool.competition_type === 'liga_mx'
+    ? ligaMxTournamentComplete(matches) : matches.length > 0 && matches.every((m) => m.status === 'finished');
   const canViewOthersPicks = matches.some((m) => matchHasStarted(m, nowMs));
   const editableMatches = matches.filter((m) => !matchHasStarted(m, nowMs));
   const predictionRounds = groupPredictionMatches(editableMatches, pool.competition_type || 'liga_mx');
@@ -2086,6 +2092,7 @@ async function runLoggedSync(trigger) {
         competition,
         error: String(error || 'unknown_error').slice(0, 240),
       })),
+      ligaMxPools: result.ligaMxPools || null,
     };
     logEvent(`sync.${trigger}.${result.ok ? 'ok' : 'partial'}`, {
       ligaMxUpdated: result.ligaMx?.updated || 0,
@@ -2113,9 +2120,9 @@ function startBackgroundJobs() {
     if (shouldRunFrequentSyncNow()) await runLoggedSync('live');
   });
 
-  // Refresh schedules even when no match is live so postponements and newly
-  // published fixtures reach pools without requiring a restart.
-  cron.schedule('17 */6 * * *', () => runLoggedSync('scheduled'));
+  // Discover published semifinal/final fixtures even between phases, when no
+  // known game exists to activate the minute-by-minute live poll.
+  cron.schedule('*/15 * * * *', () => runLoggedSync('scheduled'));
 
   cron.schedule('*/15 * * * *', () => {
     const now = Date.now();
@@ -2124,7 +2131,7 @@ function startBackgroundJobs() {
     db.prepare("DELETE FROM audit_events WHERE created_at < datetime('now', '-90 days')").run();
   });
 
-  runLoggedSync('startup');
+  return runLoggedSync('startup');
 }
 
 app.use((req, res) => {
@@ -2175,4 +2182,4 @@ if (require.main === module) {
   process.once('SIGINT', () => shutdown('SIGINT'));
 }
 
-module.exports = { app, runFullSync, reconcileLigaMxPools };
+module.exports = { app, runFullSync, reconcileLigaMxPools, shouldRunFrequentSyncNow, startBackgroundJobs };

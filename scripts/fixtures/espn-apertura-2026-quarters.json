@@ -1,0 +1,866 @@
+[
+  {
+    "id": "401931986",
+    "uid": "s:600~l:760~e:401931986",
+    "date": "2026-11-26T01:00Z",
+    "name": "Atlas at Toluca",
+    "shortName": "ATS @ TOL",
+    "season": {
+      "year": 2026,
+      "type": 14273,
+      "slug": "apertura---quarterfinals"
+    },
+    "competitions": [
+      {
+        "leg": {
+          "value": 1,
+          "displayValue": "1st Leg"
+        },
+        "series": {
+          "competitors": [
+            {
+              "id": "223",
+              "uid": "s:600~t:223",
+              "winner": false
+            },
+            {
+              "id": "216",
+              "uid": "s:600~t:216",
+              "winner": false
+            }
+          ],
+          "completed": false,
+          "title": "Apertura - Quarterfinals",
+          "totalCompetitions": 2
+        },
+        "notes": [
+          {
+            "text": "1st Leg",
+            "headline": "1st Leg",
+            "type": "event"
+          }
+        ],
+        "status": {
+          "clock": 0,
+          "displayClock": "0'",
+          "type": {
+            "id": "1",
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Wed, November 25th at 8:00 PM EST",
+            "shortDetail": "Scheduled"
+          }
+        },
+        "competitors": [
+          {
+            "homeAway": "home",
+            "team": {
+              "displayName": "Toluca",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/223.png"
+            },
+            "score": "0"
+          },
+          {
+            "homeAway": "away",
+            "team": {
+              "displayName": "Atlas",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/216.png"
+            },
+            "score": "0"
+          }
+        ]
+      }
+    ],
+    "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Wed, November 25th at 8:00 PM EST",
+        "shortDetail": "Scheduled"
+      }
+    },
+    "venue": {
+      "displayName": "Estadio Nemesio D\u00edez Riega"
+    },
+    "links": [
+      {
+        "language": "en-US",
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401931986/atlas-toluca",
+        "text": "Summary",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "401931998",
+    "uid": "s:600~l:760~e:401931998",
+    "date": "2026-11-26T03:10Z",
+    "name": "Am\u00e9rica at Monterrey",
+    "shortName": "AME @ MTY",
+    "season": {
+      "year": 2026,
+      "type": 14273,
+      "slug": "apertura---quarterfinals"
+    },
+    "competitions": [
+      {
+        "leg": {
+          "value": 1,
+          "displayValue": "1st Leg"
+        },
+        "series": {
+          "competitors": [
+            {
+              "id": "220",
+              "uid": "s:600~t:220",
+              "winner": false
+            },
+            {
+              "id": "227",
+              "uid": "s:600~t:227",
+              "winner": false
+            }
+          ],
+          "completed": false,
+          "title": "Apertura - Quarterfinals",
+          "totalCompetitions": 2
+        },
+        "notes": [
+          {
+            "text": "1st Leg",
+            "headline": "1st Leg",
+            "type": "event"
+          }
+        ],
+        "status": {
+          "clock": 0,
+          "displayClock": "0'",
+          "type": {
+            "id": "1",
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Wed, November 25th at 10:10 PM EST",
+            "shortDetail": "Scheduled"
+          }
+        },
+        "competitors": [
+          {
+            "homeAway": "home",
+            "team": {
+              "displayName": "Monterrey",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/220.png"
+            },
+            "score": "0"
+          },
+          {
+            "homeAway": "away",
+            "team": {
+              "displayName": "Am\u00e9rica",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/227.png"
+            },
+            "score": "0"
+          }
+        ]
+      }
+    ],
+    "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Wed, November 25th at 10:10 PM EST",
+        "shortDetail": "Scheduled"
+      }
+    },
+    "venue": {
+      "displayName": "Estadio BBVA"
+    },
+    "links": [
+      {
+        "language": "en-US",
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401931998/america-monterrey",
+        "text": "Summary",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "401931982",
+    "uid": "s:600~l:760~e:401931982",
+    "date": "2026-11-27T01:00Z",
+    "name": "Guadalajara at Pachuca",
+    "shortName": "GDL @ PAC",
+    "season": {
+      "year": 2026,
+      "type": 14273,
+      "slug": "apertura---quarterfinals"
+    },
+    "competitions": [
+      {
+        "leg": {
+          "value": 1,
+          "displayValue": "1st Leg"
+        },
+        "series": {
+          "competitors": [
+            {
+              "id": "234",
+              "uid": "s:600~t:234",
+              "winner": false
+            },
+            {
+              "id": "219",
+              "uid": "s:600~t:219",
+              "winner": false
+            }
+          ],
+          "completed": false,
+          "title": "Apertura - Quarterfinals",
+          "totalCompetitions": 2
+        },
+        "notes": [
+          {
+            "text": "1st Leg",
+            "headline": "1st Leg",
+            "type": "event"
+          }
+        ],
+        "status": {
+          "clock": 0,
+          "displayClock": "0'",
+          "type": {
+            "id": "1",
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Thu, November 26th at 8:00 PM EST",
+            "shortDetail": "Scheduled"
+          }
+        },
+        "competitors": [
+          {
+            "homeAway": "home",
+            "team": {
+              "displayName": "Pachuca",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/234.png"
+            },
+            "score": "0"
+          },
+          {
+            "homeAway": "away",
+            "team": {
+              "displayName": "Guadalajara",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png"
+            },
+            "score": "0"
+          }
+        ]
+      }
+    ],
+    "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Thu, November 26th at 8:00 PM EST",
+        "shortDetail": "Scheduled"
+      }
+    },
+    "venue": {
+      "displayName": "Estadio Hidalgo"
+    },
+    "links": [
+      {
+        "language": "en-US",
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401931982/guadalajara-pachuca",
+        "text": "Summary",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "401931995",
+    "uid": "s:600~l:760~e:401931995",
+    "date": "2026-11-27T03:10Z",
+    "name": "Cruz Azul at Le\u00f3n",
+    "shortName": "CAZ @ LEO",
+    "season": {
+      "year": 2026,
+      "type": 14273,
+      "slug": "apertura---quarterfinals"
+    },
+    "competitions": [
+      {
+        "leg": {
+          "value": 1,
+          "displayValue": "1st Leg"
+        },
+        "series": {
+          "competitors": [
+            {
+              "id": "228",
+              "uid": "s:600~t:228",
+              "winner": false
+            },
+            {
+              "id": "218",
+              "uid": "s:600~t:218",
+              "winner": false
+            }
+          ],
+          "completed": false,
+          "title": "Apertura - Quarterfinals",
+          "totalCompetitions": 2
+        },
+        "notes": [
+          {
+            "text": "1st Leg",
+            "headline": "1st Leg",
+            "type": "event"
+          }
+        ],
+        "status": {
+          "clock": 0,
+          "displayClock": "0'",
+          "type": {
+            "id": "1",
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Thu, November 26th at 10:10 PM EST",
+            "shortDetail": "Scheduled"
+          }
+        },
+        "competitors": [
+          {
+            "homeAway": "home",
+            "team": {
+              "displayName": "Le\u00f3n",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/228.png"
+            },
+            "score": "0"
+          },
+          {
+            "homeAway": "away",
+            "team": {
+              "displayName": "Cruz Azul",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png"
+            },
+            "score": "0"
+          }
+        ]
+      }
+    ],
+    "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Thu, November 26th at 10:10 PM EST",
+        "shortDetail": "Scheduled"
+      }
+    },
+    "venue": {
+      "displayName": "Estadio Le\u00f3n"
+    },
+    "links": [
+      {
+        "language": "en-US",
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401931995/cruz-azul-leon",
+        "text": "Summary",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "401931997",
+    "uid": "s:600~l:760~e:401931997",
+    "date": "2026-11-29T01:00Z",
+    "name": "Toluca at Atlas",
+    "shortName": "TOL @ ATS",
+    "season": {
+      "year": 2026,
+      "type": 14273,
+      "slug": "apertura---quarterfinals"
+    },
+    "competitions": [
+      {
+        "leg": {
+          "value": 2,
+          "displayValue": "2nd Leg"
+        },
+        "series": {
+          "competitors": [
+            {
+              "id": "216",
+              "uid": "s:600~t:216",
+              "winner": false,
+              "aggregateScore": 0
+            },
+            {
+              "id": "223",
+              "uid": "s:600~t:223",
+              "winner": false,
+              "aggregateScore": 0
+            }
+          ],
+          "completed": false,
+          "title": "Apertura - Quarterfinals",
+          "totalCompetitions": 2
+        },
+        "notes": [
+          {
+            "text": "2nd Leg - Tied on aggregate",
+            "headline": "2nd Leg - Tied on aggregate",
+            "type": "event"
+          }
+        ],
+        "status": {
+          "clock": 0,
+          "displayClock": "0'",
+          "type": {
+            "id": "1",
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Sat, November 28th at 8:00 PM EST",
+            "shortDetail": "Scheduled"
+          }
+        },
+        "competitors": [
+          {
+            "homeAway": "home",
+            "team": {
+              "displayName": "Atlas",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/216.png"
+            },
+            "score": "0"
+          },
+          {
+            "homeAway": "away",
+            "team": {
+              "displayName": "Toluca",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/223.png"
+            },
+            "score": "0"
+          }
+        ]
+      }
+    ],
+    "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Sat, November 28th at 8:00 PM EST",
+        "shortDetail": "Scheduled"
+      }
+    },
+    "venue": {
+      "displayName": "Estadio Jalisco"
+    },
+    "links": [
+      {
+        "language": "en-US",
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401931997/toluca-atlas",
+        "text": "Summary",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "401931996",
+    "uid": "s:600~l:760~e:401931996",
+    "date": "2026-11-29T03:10Z",
+    "name": "Monterrey at Am\u00e9rica",
+    "shortName": "MTY @ AME",
+    "season": {
+      "year": 2026,
+      "type": 14273,
+      "slug": "apertura---quarterfinals"
+    },
+    "competitions": [
+      {
+        "leg": {
+          "value": 2,
+          "displayValue": "2nd Leg"
+        },
+        "series": {
+          "competitors": [
+            {
+              "id": "227",
+              "uid": "s:600~t:227",
+              "winner": false,
+              "aggregateScore": 0
+            },
+            {
+              "id": "220",
+              "uid": "s:600~t:220",
+              "winner": false,
+              "aggregateScore": 0
+            }
+          ],
+          "completed": false,
+          "title": "Apertura - Quarterfinals",
+          "totalCompetitions": 2
+        },
+        "notes": [
+          {
+            "text": "2nd Leg - Tied on aggregate",
+            "headline": "2nd Leg - Tied on aggregate",
+            "type": "event"
+          }
+        ],
+        "status": {
+          "clock": 0,
+          "displayClock": "0'",
+          "type": {
+            "id": "1",
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Sat, November 28th at 10:10 PM EST",
+            "shortDetail": "Scheduled"
+          }
+        },
+        "competitors": [
+          {
+            "homeAway": "home",
+            "team": {
+              "displayName": "Am\u00e9rica",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/227.png"
+            },
+            "score": "0"
+          },
+          {
+            "homeAway": "away",
+            "team": {
+              "displayName": "Monterrey",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/220.png"
+            },
+            "score": "0"
+          }
+        ]
+      }
+    ],
+    "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Sat, November 28th at 10:10 PM EST",
+        "shortDetail": "Scheduled"
+      }
+    },
+    "venue": {
+      "displayName": "Estadio Banorte"
+    },
+    "links": [
+      {
+        "language": "en-US",
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401931996/monterrey-america",
+        "text": "Summary",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "401931983",
+    "uid": "s:600~l:760~e:401931983",
+    "date": "2026-11-30T01:07Z",
+    "name": "Pachuca at Guadalajara",
+    "shortName": "PAC @ GDL",
+    "season": {
+      "year": 2026,
+      "type": 14273,
+      "slug": "apertura---quarterfinals"
+    },
+    "competitions": [
+      {
+        "leg": {
+          "value": 2,
+          "displayValue": "2nd Leg"
+        },
+        "series": {
+          "competitors": [
+            {
+              "id": "219",
+              "uid": "s:600~t:219",
+              "winner": false,
+              "aggregateScore": 0
+            },
+            {
+              "id": "234",
+              "uid": "s:600~t:234",
+              "winner": false,
+              "aggregateScore": 0
+            }
+          ],
+          "completed": false,
+          "title": "Apertura - Quarterfinals",
+          "totalCompetitions": 2
+        },
+        "notes": [
+          {
+            "text": "2nd Leg - Tied on aggregate",
+            "headline": "2nd Leg - Tied on aggregate",
+            "type": "event"
+          }
+        ],
+        "status": {
+          "clock": 0,
+          "displayClock": "0'",
+          "type": {
+            "id": "1",
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Sun, November 29th at 8:07 PM EST",
+            "shortDetail": "Scheduled"
+          }
+        },
+        "competitors": [
+          {
+            "homeAway": "home",
+            "team": {
+              "displayName": "Guadalajara",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/219.png"
+            },
+            "score": "0"
+          },
+          {
+            "homeAway": "away",
+            "team": {
+              "displayName": "Pachuca",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/234.png"
+            },
+            "score": "0"
+          }
+        ]
+      }
+    ],
+    "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Sun, November 29th at 8:07 PM EST",
+        "shortDetail": "Scheduled"
+      }
+    },
+    "venue": {
+      "displayName": "Estadio Akron"
+    },
+    "links": [
+      {
+        "language": "en-US",
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401931983/pachuca-guadalajara",
+        "text": "Summary",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false,
+        "isHidden": false
+      }
+    ]
+  },
+  {
+    "id": "401932000",
+    "uid": "s:600~l:760~e:401932000",
+    "date": "2026-11-30T03:00Z",
+    "name": "Le\u00f3n at Cruz Azul",
+    "shortName": "LEO @ CAZ",
+    "season": {
+      "year": 2026,
+      "type": 14273,
+      "slug": "apertura---quarterfinals"
+    },
+    "competitions": [
+      {
+        "leg": {
+          "value": 2,
+          "displayValue": "2nd Leg"
+        },
+        "series": {
+          "competitors": [
+            {
+              "id": "218",
+              "uid": "s:600~t:218",
+              "winner": false,
+              "aggregateScore": 0
+            },
+            {
+              "id": "228",
+              "uid": "s:600~t:228",
+              "winner": false,
+              "aggregateScore": 0
+            }
+          ],
+          "completed": false,
+          "title": "Apertura - Quarterfinals",
+          "totalCompetitions": 2
+        },
+        "notes": [
+          {
+            "text": "2nd Leg - Tied on aggregate",
+            "headline": "2nd Leg - Tied on aggregate",
+            "type": "event"
+          }
+        ],
+        "status": {
+          "clock": 0,
+          "displayClock": "0'",
+          "type": {
+            "id": "1",
+            "name": "STATUS_SCHEDULED",
+            "state": "pre",
+            "completed": false,
+            "description": "Scheduled",
+            "detail": "Sun, November 29th at 10:00 PM EST",
+            "shortDetail": "Scheduled"
+          }
+        },
+        "competitors": [
+          {
+            "homeAway": "home",
+            "team": {
+              "displayName": "Cruz Azul",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/218.png"
+            },
+            "score": "0"
+          },
+          {
+            "homeAway": "away",
+            "team": {
+              "displayName": "Le\u00f3n",
+              "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/228.png"
+            },
+            "score": "0"
+          }
+        ]
+      }
+    ],
+    "status": {
+      "clock": 0,
+      "displayClock": "0'",
+      "type": {
+        "id": "1",
+        "name": "STATUS_SCHEDULED",
+        "state": "pre",
+        "completed": false,
+        "description": "Scheduled",
+        "detail": "Sun, November 29th at 10:00 PM EST",
+        "shortDetail": "Scheduled"
+      }
+    },
+    "venue": {
+      "displayName": "Estadio Banorte"
+    },
+    "links": [
+      {
+        "language": "en-US",
+        "rel": [
+          "summary",
+          "desktop",
+          "event"
+        ],
+        "href": "https://www.espn.com/soccer/match/_/gameId/401932000/leon-cruz-azul",
+        "text": "Summary",
+        "shortText": "Summary",
+        "isExternal": false,
+        "isPremium": false,
+        "isHidden": false
+      }
+    ]
+  }
+]

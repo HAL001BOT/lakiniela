@@ -100,7 +100,7 @@
     <div class='section-heading'><div><p class='eyebrow'>PRÓXIMOS PARTIDOS</p><h2>Calendario</h2></div></div>
     <div class='competition-tabs'>
       <details open>
-        <summary>Liga MX<% if (jornadaNumber) { %> · Jornada <%= jornadaNumber %><% } %> <span><%= nextMatches.length %></span></summary>
+        <summary>Liga MX<% if (jornadaLabel) { %> · <%= jornadaLabel %><% } %> <span><%= nextMatches.length %></span></summary>
         <% nextMatches.forEach(m => { %><div class='match-line'><div class='teams-col'><div class='team-row'><img class='team-logo hide-on-error' src='<%= m.home_logo || "" %>' alt=''/><span><%= m.home_team %></span></div><div class='team-row'><img class='team-logo hide-on-error' src='<%= m.away_logo || "" %>' alt=''/><span><%= m.away_team %></span></div></div><small><%= m.kickoff_local || m.kickoff_at %><% if ((m.status==='live' || m.status==='finished') && m.home_score !== null) { %> · <%= m.home_score %>-<%= m.away_score %><% } %></small></div><% }) %>
         <% if (!nextMatches.length) { %><p class='muted'>Sin partidos programados.</p><% } %>
       </details>

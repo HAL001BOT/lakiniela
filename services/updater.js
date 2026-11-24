@@ -1,6 +1,7 @@
 const axios = require('axios');
 const db = require('../db');
 const { inferMissingMatchdays } = require('./matchday-selector');
+const { canonicalLigaMxSeasonKey, ligaMxRoundMetadata } = require('./liga-mx');
 
 const COMPETITIONS = {
   LIGA_MX: {
@@ -168,8 +169,10 @@ function normalizeEspnEvents(config, events) {
       externalId,
       league: config.leagueLabel,
       season: seasonYear,
-      seasonKey: `${seasonYear || 'unknown'}:${seasonSlug}`,
-      matchday: comp.week?.number || null,
+      seasonKey: config.key === 'liga_mx'
+        ? canonicalLigaMxSeasonKey(`${seasonYear || 'unknown'}:${seasonSlug}`)
+        : `${seasonYear || 'unknown'}:${seasonSlug}`,
+      ...(config.key === 'liga_mx' ? ligaMxRoundMetadata(ev, comp, events) : { matchday: comp.week?.number || null }),
       home: home?.team?.displayName,
       away: away?.team?.displayName,
       homeLogo: home?.team?.logo || null,

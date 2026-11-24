@@ -38,6 +38,46 @@ readiness probes.
 - Sync now uses ESPN public scoreboard feed (no API key required).
 - DB file: `data/lakiniela.db`
 
+### Liga MX liguilla
+
+ESPN publishes regular season, quarterfinals, semifinals and final as different
+season slugs. The importer keeps them under the existing `YEAR:torneo-apertura`
+or `YEAR:torneo-clausura` pool identity and uses actual ESPN leg metadata:
+18/19 = cuartos ida/vuelta, 20/21 = semifinales ida/vuelta, 22/23 = final ida/vuelta.
+Regular-season inference stays isolated from postseason and other tournaments.
+Existing match IDs, users and saved picks are retained; no schema migration or
+pool recreation is required. A pool is not declared finished before the final's
+return leg is finished. No unpublished participants or fixture placeholders are
+generated.
+
+Startup sync and automatic 15-minute discovery attach newly published games to
+existing tournament pools. Minute polling starts 15 minutes before kickoff and
+continues during live games and the post-kickoff retry window.
+`GET /health` includes public aggregate `ligaMx` phase/leg counts and
+`poolsFullyAttached` / `minAttached` / `maxAttached`, plus last-sync reconciliation
+counts at `sync.ligaMxPools`. These diagnostics contain no user names, pool codes,
+predictions or credentials.
+
+Regression commands (disposable databases):
+```bash
+npm run test:liguilla            # also included in npm test; offline captured feed
+npm run test:liguilla:ui         # 390px Chromium: both legs, saves, reloads, labels
+node scripts/liguilla-live-check.js # actual ESPN check for Apertura 2026
+```
+The quarterfinal capture in `scripts/fixtures/` is from ESPN's public `mex.1`
+scoreboard (`dates=2026&limit=1000`), retrieved November 24, 2026. Future-stage
+contract variations exist only in isolated tests, never in production data.
+
+Before deploying, back up the **existing persistent production SQLite database**
+using SQLite's online backup API (not a raw copy of an open WAL database). Keep
+the existing `DB_PATH` and persistent disk; do not upload a local database.
+After deployment verify the exact commit at `/health`, then verify
+`ligaMx.seasonKey === '2026:torneo-apertura'`, quarterfinal `total === 8`, both
+legs have 4 games, `poolsFullyAttached === pools` with `pools > 0`, and
+`minAttached === maxAttached === 8`. Semifinal/final counts remain zero until
+ESPN actually publishes those fixtures. Startup sync may briefly trail readiness;
+recheck diagnostics rather than treating HTTP 200 alone as fixture verification.
+
 ## Faster delivery (CI/CD)
 This repo now includes GitHub Actions at `.github/workflows/ci-deploy.yml`.
 

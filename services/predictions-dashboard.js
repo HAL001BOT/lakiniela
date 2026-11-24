@@ -1,3 +1,5 @@
+const { ligaMxRoundLabel } = require('./liga-mx');
+
 function predictionStatus(prediction, match) {
   if (!prediction) return 'empty';
   if (!match || match.status !== 'finished' || match.home_score === null || match.away_score === null) {
@@ -65,19 +67,23 @@ function groupPredictionMatches(matches, competitionType) {
   }
 
   const matchdays = new Map();
+  const seasons = new Set(ordered.map(match => match.season_key || match.seasonKey || match.season || 'unknown'));
   for (const match of ordered) {
     const matchday = Number(match.matchday);
     if (!Number.isInteger(matchday) || matchday < 1) continue;
-    if (!matchdays.has(matchday)) matchdays.set(matchday, []);
-    matchdays.get(matchday).push(match);
+    const key = competitionType === 'liga_mx' && seasons.size > 1
+      ? `${match.season_key || match.seasonKey || match.season || 'unknown'}:${matchday}` : String(matchday);
+    if (!matchdays.has(key)) matchdays.set(key, []);
+    matchdays.get(key).push(match);
   }
 
   if (matchdays.size && [...matchdays.values()].reduce((total, round) => total + round.length, 0) === ordered.length) {
     return [...matchdays.entries()]
-      .sort(([a], [b]) => a - b)
-      .map(([number, roundMatches]) => ({
-        key: String(number),
-        label: `Jornada ${number}`,
+      .sort(([a, aMatches], [b, bMatches]) => seasons.size > 1
+        ? new Date(aMatches[0].kickoff_at) - new Date(bMatches[0].kickoff_at) : Number(a) - Number(b))
+      .map(([key, roundMatches]) => ({
+        key,
+        label: competitionType === 'liga_mx' ? ligaMxRoundLabel(roundMatches[0].matchday) : `Jornada ${roundMatches[0].matchday}`,
         matches: roundMatches,
       }));
   }
