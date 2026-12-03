@@ -38,6 +38,43 @@ readiness probes.
 - Sync now uses ESPN public scoreboard feed (no API key required).
 - DB file: `data/lakiniela.db`
 
+### Recordatorios por Web Push
+
+En **Inicio → Configurar recordatorios de pronósticos**, cada participante puede
+activar, probar y desactivar los avisos de este navegador o dispositivo. No se
+solicita permiso automáticamente. En iPhone/iPad con iOS/iPadOS 16.4 o posterior,
+agrega LaKiniela a la pantalla de inicio, ábrela desde su icono y pulsa **Activar
+recordatorios**. En Android, usa un navegador compatible con Push y HTTPS.
+
+El servidor revisa cada minuto y agrupa las quinielas del mismo torneo y ronda
+en un recordatorio por suscripción. Normalmente lo intenta una hora antes del
+primer partido pendiente (los pronósticos cierran 15 minutos antes del inicio).
+Comprueba los pronósticos guardados antes de cada intento y registra los envíos
+aceptados para no repetirlos. Un fallo de red tras la aceptación puede provocar
+un reintento; el aviso incluye un identificador estable para agrupar duplicados.
+La aplicación no puede retirar un aviso aceptado: solicita que caduque al cierre.
+
+**Render:** conserva el disco y el `DB_PATH` existentes. No agregues secretos
+VAPID al entorno: se generan una sola vez y persisten en las tablas nuevas de
+SQLite, sin depender de `SESSION_SECRET`. Protege los respaldos de la base como
+secretos: contienen la clave privada y suscripciones. El proceso web debe estar
+activo para correr el recordatorio; necesita salida HTTPS a FCM, Apple Push o
+Mozilla Autopush. Si se pierde la base o cambian las claves, los dispositivos
+deberán volver a suscribirse.
+
+Después del despliegue comprueba el SHA exacto en `/health`. Con una cuenta de
+prueba propia en Android y en un iPhone/iPad, abre **Perfil → Recordatorios**;
+verifica que esté desactivado inicialmente, actívalo y pulsa **Enviar prueba**.
+Cierra o pon en segundo plano la app, comprueba que llega la notificación, tócala
+y confirma que abre LaKiniela. Desactiva y recarga para confirmar el cambio. No
+pruebes contra usuarios reales. Para verificar un recordatorio programado, usa
+una quiniela de prueba con un partido próximo sin pronóstico y un segundo usuario
+de prueba que ya guardó el suyo; solo el dispositivo suscrito con el pronóstico
+pendiente debe recibir el aviso. «Proveedor aceptó» no confirma entrega al SO.
+
+Pruebas locales (SQLite temporal, sin enviar a proveedores):
+`npm run test:push` (incluida en `npm test`) y `npm run test:push:ui` (Chromium).
+
 ### Liga MX liguilla
 
 ESPN publishes regular season, quarterfinals, semifinals and final as different

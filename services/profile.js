@@ -2,11 +2,11 @@ const express = require('express');
 const sharp = require('sharp');
 const crypto = require('crypto');
 const fallback = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><rect width="256" height="256" rx="128" fill="#253657"/><circle cx="128" cy="94" r="40" fill="#c4d7ff"/><path d="M52 224v-22a76 66 0 0 1 152 0v22" fill="#c4d7ff"/></svg>');
-module.exports = function profileRoutes(db, auth) {
+module.exports = function profileRoutes(db, auth, pushKey) {
   const router = express.Router();
   router.get('/account/profile', auth, (req,res) => {
     const hasPhoto = !!db.prepare('SELECT 1 FROM user_avatars WHERE user_id=?').get(req.session.user.id);
-    res.render('profile',{hasPhoto});
+    res.render('profile',{hasPhoto, pushKey: pushKey()});
   });
   router.get('/users/:id/avatar', auth, (req,res) => {
     const id=Number(req.params.id);

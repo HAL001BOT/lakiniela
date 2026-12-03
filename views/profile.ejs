@@ -11,4 +11,15 @@
 <p id='avatar-status' role='status' aria-live='polite'></p>
 </form>
 <a href='/account/password'>Cambiar contraseña →</a>
+</section>
+<section class='card profile-card' id='recordatorios' aria-labelledby='recordatorios-title' data-push-key='<%= pushKey %>' data-csrf='<%= csrfToken %>'>
+  <p class='eyebrow'>NOTIFICACIONES</p>
+  <h2 id='recordatorios-title'>Recordatorios de pronósticos</h2>
+  <p>Recibe un aviso en este dispositivo si te faltan pronósticos, aproximadamente una hora antes de que empiece tu primer partido pendiente.</p>
+  <div class='profile-actions'>
+    <button type='button' data-push-enable disabled>Activar recordatorios</button>
+    <button type='button' data-push-test class='button-secondary' hidden>Enviar prueba</button>
+    <button type='button' data-push-disable class='button-secondary' hidden>Desactivar</button>
+  </div>
+  <p data-push-status role='status'>Preparando notificaciones…</p>
 </section></main><script src='/app.js?v=20261008d' defer></script><script src='/profile.js?v=20261008d' defer></script></body></html>

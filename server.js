@@ -13,6 +13,9 @@ const { selectActiveMatchday } = require('./services/matchday-selector');
 const { canonicalLigaMxSeasonKey, ligaMxRoundLabel, ligaMxTournamentComplete } = require('./services/liga-mx');
 const { ligaMxDiagnostics } = require('./services/sync-diagnostics');
 const SqliteSessionStore = require('./services/sqlite-session-store');
+const { createReminders, getVapidKeys, validEndpoint } = require('./services/push-reminders');
+const { normalizeTeamName, poolFixtureKey, preferPoolFixture } = require('./services/pool-fixture-identity');
+const pushReminders = createReminders(db);
 
 const app = express();
 const PORT = process.env.PORT || 3090;
@@ -519,15 +522,6 @@ function worldCupRoundMatches(matches, roundKey) {
   return round ? round.matches : [];
 }
 
-function normalizeTeamName(name = '') {
-  return String(name || '')
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim();
-}
-
 function hasWorldCupPlaceholderTeam(match) {
   const teamLine = `${match.home_team || ''} ${match.away_team || ''}`;
   return /\b(group|winner|runner-up|2nd place|third place|round of|quarterfinal|semifinal|match)\b/i.test(teamLine);
@@ -994,13 +988,7 @@ function cleanupPoolDuplicateMatches(poolId) {
   const deletePoolMatchIds = [];
 
   for (const row of rows) {
-    const home = normalizeTeamName(row.home_team);
-    const away = normalizeTeamName(row.away_team);
-    const kickoffMs = new Date(row.kickoff_at).getTime();
-    const roundedKickoff = Number.isFinite(kickoffMs)
-      ? Math.floor(kickoffMs / (60 * 60 * 1000)) * (60 * 60 * 1000)
-      : row.kickoff_at;
-    const key = `${home}|${away}|${roundedKickoff}`;
+    const key = poolFixtureKey(row);
 
     const existing = keepByKey.get(key);
     if (!existing) {
@@ -1008,17 +996,7 @@ function cleanupPoolDuplicateMatches(poolId) {
       continue;
     }
 
-    const existingLive = existing.status === 'live' || existing.status === 'finished';
-    const currentLive = row.status === 'live' || row.status === 'finished';
-    const existingHasScore = existing.home_score !== null && existing.away_score !== null;
-    const currentHasScore = row.home_score !== null && row.away_score !== null;
-
-    let keepCurrent = false;
-    if (!existingLive && currentLive) keepCurrent = true;
-    else if (!existingHasScore && currentHasScore) keepCurrent = true;
-    else if (row.id < existing.id) keepCurrent = true;
-
-    if (keepCurrent) {
+    if (preferPoolFixture(existing, row)) {
       deletePoolMatchIds.push(existing.pool_match_id);
       keepByKey.set(key, row);
     } else {
@@ -1048,11 +1026,7 @@ function getPoolMatches(poolId) {
   const out = [];
   const seen = new Set();
   for (const row of rows) {
-    const kickoffMs = new Date(row.kickoff_at).getTime();
-    const roundedKickoff = Number.isFinite(kickoffMs)
-      ? Math.floor(kickoffMs / (60 * 60 * 1000)) * (60 * 60 * 1000)
-      : row.kickoff_at;
-    const key = `${normalizeTeamName(row.home_team)}|${normalizeTeamName(row.away_team)}|${roundedKickoff}`;
+    const key = poolFixtureKey(row);
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(row);
@@ -1341,7 +1315,40 @@ app.post('/login', loginLimiter, async (req, res) => {
 
 app.post('/logout', auth, (req, res) => req.session.destroy(() => res.redirect('/login')));
 
-app.use(require('./services/profile')(db, auth));
+app.use(require('./services/profile')(db, auth, () => getVapidKeys(db).public_key));
+
+app.post('/account/push/:action', auth, async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const fail = (status, error) => res.status(status).json({ ok: false, error });
+  try {
+    if (!req.is('application/json') || !validEndpoint(req.body?.endpoint)) return fail(400, 'Suscripción no válida o proveedor no compatible.');
+    const { endpoint } = req.body;
+    const userId = req.session.user.id;
+    switch (req.params.action) {
+      case 'status': return res.json({ ok: true, enabled: pushReminders.enabled(userId, endpoint) });
+      case 'subscribe': {
+        const status = pushReminders.subscribe(userId, req.body);
+        if (status === 200) return res.json({ ok: true });
+        return fail(status, status === 409 ? 'Esta suscripción no se puede vincular a tu cuenta. Desactívala en la cuenta anterior primero.'
+          : status === 429 ? 'Alcanzaste el límite de dispositivos.' : 'Suscripción no válida.');
+      }
+      case 'disable':
+        pushReminders.disable(userId, endpoint);
+        return res.json({ ok: true });
+      case 'test': {
+        const { status } = await pushReminders.test(userId, endpoint);
+        if (status === 200) return res.json({ ok: true, delivery: 'provider_accepted' });
+        if (status === 429) return fail(status, 'Espera un minuto antes de enviar otra prueba.');
+        if (status === 404 || status === 410) return fail(status, 'La suscripción ya no está activa. Vuelve a activar los recordatorios.');
+        return fail(status, 'El proveedor no aceptó la prueba. Intenta más tarde.');
+      }
+      default: return fail(404, 'Acción no disponible.');
+    }
+  } catch {
+    console.error(JSON.stringify({ eventType: 'push.request.failed', requestId: req.requestId }));
+    return fail(500, 'No se pudo completar la acción.');
+  }
+});
 
 app.get('/account/password', auth, (req, res) => {
   res.render('change-password', { error: null, ok: false });
@@ -2117,6 +2124,14 @@ async function runLoggedSync(trigger) {
 
 function startBackgroundJobs() {
   cron.schedule('* * * * *', async () => {
+    try {
+      const result = await pushReminders.run();
+      if (result.accepted || result.expired || result.failed || result.retrying) console.log(JSON.stringify({ eventType: 'push.reminders', ...result }));
+    } catch {
+      console.error(JSON.stringify({ eventType: 'push.reminders.failed' }));
+    }
+  });
+  cron.schedule('* * * * *', async () => {
     if (shouldRunFrequentSyncNow()) await runLoggedSync('live');
   });
 
@@ -2142,13 +2157,14 @@ app.use((req, res) => {
 });
 
 app.use((error, req, res, _next) => {
+  const pushRequest = /^\/account\/push(?:\/|$)/i.test(req.path);
   console.error(JSON.stringify({
     ts: new Date().toISOString(),
     eventType: 'request.error',
     requestId: req.requestId,
     method: req.method,
-    path: req.path,
-    error: error?.message || String(error),
+    path: pushRequest ? '/account/push' : req.path,
+    error: pushRequest ? 'push_request_error' : (error?.message || String(error)),
   }));
   if (res.headersSent) return;
   const status = error?.status === 400 || error?.type === 'entity.parse.failed' ? 400 : 500;
